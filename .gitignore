@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local logs and scratch files
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Codex/app local runtime artifacts
+.codex-log/
+
+# Task-local generated scratch may be kept intentionally.
+# Do not ignore tasks/**/generated/ globally because generated evidence is part of the workflow.

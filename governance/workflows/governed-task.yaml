@@ -1,0 +1,122 @@
+workflow:
+  name: governed-task
+  description: Always-on evidence workflow for traceable AI task execution.
+  version: 1
+  language: ja
+  task_directory_pattern: "tasks/YYYY-MM-DD-HHMM-slug"
+  canonical_document: "governance/workflows/governed-task.md"
+  granularity: "one governed task equals one PDCA cycle around a designed goal"
+  default_task_mode: full
+  default_validation_mode: structure
+  pdca_definition:
+    plan: "Design goal, scope, non-goals, acceptance criteria, and check plan from the user request."
+    do: "Execute according to the contract and check plan."
+    check: "Evaluate evidence against the goal and acceptance criteria."
+    act: "Decide completion, repair, split, next task, or human approval wait."
+
+validation_modes:
+  structure:
+    purpose: "Validate required files, directories, headings, duplicate headings, task directory naming, and verdict format."
+  completion:
+    purpose: "Validate final readiness before human reporting."
+    rejects:
+      - TODO in required task files
+      - empty required sections
+      - verdict BLOCKED
+      - incomplete FINAL_REPORT
+
+task_modes:
+  lite:
+    status: planned
+    description: "Future one-file evidence mode for small tasks."
+  full:
+    status: implemented
+    description: "Current seven-file task directory."
+  strict:
+    status: documented
+    description: "High-risk task mode requiring real-subagent or human-review."
+
+independence_modes:
+  - file-only
+  - separate-prompt
+  - real-subagent
+  - human-review
+
+roles:
+  orchestrator:
+    definition: "agents/roles/orchestrator.md"
+    owns:
+      - TASK.md
+      - PLAN.md
+      - FINAL_REPORT.md
+  legislature:
+    definition: "agents/roles/legislature.md"
+    owns:
+      - CONTRACT.md
+  judiciary:
+    definition: "agents/roles/judiciary.md"
+    owns:
+      - CHECKPLAN.md
+      - VERDICT.md
+  executive:
+    definition: "agents/roles/executive.md"
+    owns:
+      - EXECUTION_LOG.md
+      - deliverables
+
+steps:
+  - id: create-task
+    role: orchestrator
+    output: TASK.md
+  - id: define-contract
+    role: legislature
+    output: CONTRACT.md
+    includes:
+      - goal
+      - scope
+      - acceptance criteria
+  - id: plan-work
+    role: orchestrator
+    output: PLAN.md
+  - id: define-checks
+    role: judiciary
+    output: CHECKPLAN.md
+  - id: execute
+    role: executive
+    output: EXECUTION_LOG.md
+  - id: evaluate
+    role: judiciary
+    output: VERDICT.md
+    verdicts:
+      - PASS
+      - FAIL
+      - BLOCKED
+  - id: repair
+    role: executive
+    max_attempts: 2
+    condition: "VERDICT == FAIL"
+  - id: report
+    role: orchestrator
+    output: FINAL_REPORT.md
+
+human_approval_required:
+  - constitution_change
+  - active_rule_change
+  - scope_change_after_contract
+  - destructive_action
+  - external_publication_submission_release_deployment
+
+ssot:
+  - governance/constitution.md
+  - governance/rules/active.md
+  - user-provided source materials
+  - accepted task contracts
+  - manually approved specifications
+
+derived_data:
+  - summaries
+  - generated dependency maps
+  - generated reports
+  - generated prompts
+  - generated implementation notes
+  - inferred requirements

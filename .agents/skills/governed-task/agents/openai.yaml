@@ -1,0 +1,4 @@
+interface:
+  display_name: "Governed Task"
+  short_description: "Run repository tasks with contracts, checks, roles, and evidence."
+  default_prompt: "Use the governed-task workflow for this repository task. Create a task directory, separate Legislature/Judiciary/Executive responsibilities, preserve SSOT discipline, and report evidence."
